@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Para Você ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #000000, #8b0000);
+      font-family: "Times New Roman", Times, serif;
+      color: white;
+    }
+
+    .container {
+      text-align: center;
+      max-width: 700px;
+      z-index: 2;
+      padding: 20px;
+    }
+
+    .texto {
+      font-size: 26px;
+      line-height: 1.6;
+      text-shadow: 0 0 12px rgba(255, 0, 0, 0.8);
+    }
+
+    .question {
+      position: absolute;
+      color: rgba(255, 255, 255, 0.12);
+      animation: float linear infinite;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.3;
+      }
+      90% {
+        opacity: 0.3;
+      }
+      100% {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="texto">
+      Lá, entre estrelas, o nosso amor começou a surgir,<br>
+      Onde eu vi que as noites em claro já não iriam mais existir.<br>
+      No lugar onde deitamos sob o céu que adormece,<br>
+      havia um caminho sinuoso como as curvas de um S.
+    </div>
+  </div>
+
+  <script>
+    function criarInterrogacao() {
+      const q = document.createElement("div");
+      q.classList.add("question");
+      q.innerText = "?";
+
+      // posição aleatória
+      q.style.left = Math.random() * 100 + "vw";
+
+      // tamanhos variados
+      q.style.fontSize = (15 + Math.random() * 50) + "px";
+
+      // velocidades diferentes
+      q.style.animationDuration = (5 + Math.random() * 10) + "s";
+
+      document.body.appendChild(q);
+
+      setTimeout(() => {
+        q.remove();
+      }, 15000);
+    }
+
+    // 🔥 cria várias imediatamente
+    for (let i = 0; i < 50; i++) {
+      criarInterrogacao();
+    }
+
+    // ⚡ fluxo contínuo mais rápido
+    setInterval(criarInterrogacao, 100);
+  </script>
+
+</body>
+</html>
